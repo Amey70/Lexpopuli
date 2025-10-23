@@ -1,0 +1,253 @@
+.simplifier-container {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 0;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.simplifier-header {
+  text-align: center;
+  margin: 52px auto 28px auto;
+  max-width: 700px;
+}
+.simplifier-header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111a3a;
+  letter-spacing: -.01em;
+}
+.simplifier-header p {
+  font-size: 1.11rem;
+  color: #64748b;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.simplifier-main {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 42px 0 0 0;
+  width: 100%;
+}
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 18px rgba(56, 189, 248, 0.08);
+  padding: 38px 32px;
+  color: #0f172a;
+  width: 400px;
+  max-width: 96vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.card p {
+  color: #64748b;
+  margin-bottom: 18px;
+  font-size: 1.07rem;
+  line-height: 1.6;
+}
+.card ol {
+  padding-left: 0;
+  margin: 0;
+  width: 100%;
+}
+.card ol li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  font-weight: 600;
+  font-size: 1.06rem;
+  line-height: 1.5;
+  list-style: none;
+}
+.card ol li:last-child { margin-bottom: 0; }
+
+.step-circle {
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0ea5e9;
+  font-weight: bold;
+  font-size: 1.13rem;
+  text-align: center;
+  line-height: 32px;
+  margin-right: 14px;
+  margin-top: 4px;
+  user-select: none;
+}
+.step-desc {
+  color: #0d0d0d;
+  font-weight: 400;
+  font-size: 0.98rem;
+  margin-top: 2px;
+}
+
+.upload-document .upload-subtitle {
+  color: #64748b;
+  font-size: 0.97rem;
+  margin-bottom: 16px;
+}
+.upload-document .upload-box {
+  border: 2px dashed #a2a6a9;
+  border-radius: 12px;
+  padding: 38px 16px;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  color: #1e293b;
+  background: #f8fafc;
+  font-weight: 500;
+  font-size: 1.09rem;
+  margin-top: 4px;
+  transition: background 0.2s;
+}
+.upload-document .upload-box:hover {
+  background: #e0f2fe;
+}
+.upload-document .upload-icon {
+  font-size: 2.2rem;
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+.browse-link {
+  color: #0ea5e9;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+.browse-link:hover {
+  text-decoration: underline;
+}
+.upload-hint {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.need-help {
+  text-align: center;
+  padding: 42px 0 38px 0;
+  border-top: 1.5px solid #e2e8f0;
+  font-weight: 700;
+  font-size: 1.18rem;
+  color: #0f172a;
+  background: transparent;
+  margin-top: 60px;
+}
+.need-help h2 {
+  margin-bottom: 10px;
+}
+.need-help p {
+  font-weight: 400;
+  font-size: 1.07rem;
+  color: #475569;
+  max-width: 600px;
+  margin: 10px auto 21px auto;
+  line-height: 1.7;
+}
+.find-help {
+  background-color: #039ad6;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  padding: 12px 34px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.22s;
+  font-size: 1.1rem;
+}
+.find-help:hover {
+  background-color: #1369a5;
+}
+/* Dark mode styles for Document Simplifier */
+
+.app.dark .simplifier-container {
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.app.dark .simplifier-header h1 {
+  color: #3ea6ff;
+}
+
+.app.dark .simplifier-header p {
+  color: #94a3b8;
+}
+
+.app.dark .card {
+  background: #1e293b;
+  color: #cbd5e1;
+  box-shadow: 0 10px 28px #1f2a41cc;
+}
+
+.app.dark .card h2 {
+  color: #3ea6ff;
+}
+
+.app.dark .card p,
+.app.dark .card ol li {
+  color: #94a3b8;
+}
+
+.app.dark .step-circle {
+  background: #164e77;
+  color: #60a5fa;
+  box-shadow: 0 0 6px rgb(20 88 212 / 0.7);
+}
+
+.app.dark .upload-document .upload-box {
+  background: #152538;
+  color: #9ca3af;
+  border-color: #2563ebcc;
+  box-shadow: inset 4px 4px 10px rgb(255 255 255 / 0.15),
+              inset -4px -4px 10px rgb(0 0 0 / 0.2);
+}
+
+.app.dark .upload-document .upload-box:hover {
+  background-color: #1f325b;
+}
+
+.app.dark .browse-link {
+  color: #7ecaff;
+}
+
+.app.dark .upload-hint {
+  color: #7a8bb7;
+}
+
+.app.dark .need-help {
+  color: #e8e9ec;
+  border-top-color: #334155;
+  background: transparent;
+}
+
+.app.dark .need-help h2 {
+  color: #60a5fa;
+}
+
+.app.dark .need-help p {
+  color: #94a3b8;
+}
+
+.app.dark .find-help {
+  background-color: #3ea6ff;
+  color: #e6f1ff;
+  box-shadow: 0 3px 20px #3b8efcb8;
+}
+
+.app.dark .find-help:hover {
+  background-color: #1861e9;
+}

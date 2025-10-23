@@ -1,0 +1,128 @@
+.visualizer-outer {
+  max-width: 1550px;
+  margin: 42px auto 0 auto;
+  padding: 18px 0 35px 0;
+}
+
+.visualizer-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.visualizer-header h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2159e9;
+  letter-spacing: -.01em;
+}
+
+.visualizer-header p {
+  font-size: 1.13rem;
+  color: #2159e9;
+  margin-bottom: 22px;
+}
+
+.tab-bar {
+  display: flex;
+  gap: 10px;
+  margin: 0 auto 34px auto;
+  max-width: 725px;
+  border-radius: 10px;
+  background-color: #f1f5f9;
+  padding: 8px 0 8px 8px;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab.active {
+  background-color: #0ea5e9;
+  color: #fff;
+  font-weight: 700;
+}
+.rights-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.11);
+  padding: 34px 30px 26px 30px;
+  margin: 24px auto 36px auto; /* Change here for horizontal centering */
+  color: #0f172a;
+  max-width: 680px; /* Optional: restrict width */
+}
+
+.rights-card h2 {
+  margin-top: 0;
+  font-size: 1.38rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.rights-card p {
+  color: #64748b;
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+}
+
+.accordion {
+  border-bottom: 1.5px solid #e2e8f0;
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.07rem;
+  color: #1e293b;
+}
+
+.accordion:last-child {
+  border-bottom: none;
+}
+
+.help-card {
+  background: #f8fafc;
+  border-radius: 15px;
+  padding: 33px 28px 27px 28px;
+  color: #174062;
+  margin-top: 30px;
+  box-shadow: 0 4px 24px #94a3b840;
+  text-align: left;
+}
+
+.help-card h3 {
+  font-weight: 700;
+  font-size: 1.12rem;
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+.help-card p {
+  margin-bottom: 16px;
+  font-size: 1.02rem;
+  color: #466489;
+  line-height: 1.6;
+}
+
+.find-help-btn {
+  background: #0ea5e9;
+  color: #fff;
+  padding: 11px 26px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 13px #0ea5e930;
+  transition: background 0.2s;
+}
+
+.find-help-btn:hover {
+  background: #0369a1;
+}
