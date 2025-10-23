@@ -1,0 +1,96 @@
+!pip install transformers pytesseract Pillow sentencepiece
+
+from transformers import pipeline, MarianMTModel, MarianTokenizer
+from PIL import Image
+import pytesseract
+from google.colab import files
+from IPython.display import display
+
+summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
+
+def get_translator(lang_code):
+    model_name = f'Helsinki-NLP/opus-mt-en-{lang_code}'
+    tokenizer = MarianTokenizer.from_pretrained(model_name)
+    model = MarianMTModel.from_pretrained(model_name)
+    return tokenizer, model
+
+def translate(text, lang_code):
+    tokenizer, model = get_translator(lang_code)
+    inputs = tokenizer(text, return_tensors="pt", padding=True, truncation=True)
+    outputs = model.generate(**inputs, max_length=128)
+    return tokenizer.decode(outputs[0], skip_special_tokens=True)
+
+//SUMMERISATION AND TRANSLATION
+from transformers import pipeline, MarianMTModel, MarianTokenizer
+from PIL import Image
+import pytesseract
+from google.colab import files
+from IPython.display import display
+
+summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
+
+def get_translator(lang_code):
+    model_name = f'Helsinki-NLP/opus-mt-en-{lang_code}'
+    tokenizer = MarianTokenizer.from_pretrained(model_name)
+    model = MarianMTModel.from_pretrained(model_name)
+    return tokenizer, model
+
+def translate(text, lang_code):
+    tokenizer, model = get_translator(lang_code)
+    inputs = tokenizer(text, return_tensors="pt", padding=True, truncation=True)
+    outputs = model.generate(**inputs, max_length=128)
+    return tokenizer.decode(outputs[0], skip_special_tokens=True)
+user_text = input("Enter the text you want to summarize:\n")
+
+if user_text.strip():
+    summary = summarizer(user_text, max_length=60, min_length=15, do_sample=False)[0]['summary_text']
+    print("\nOriginal Text:\n")
+    print(user_text.strip())
+    print("\nText Summary (EN):\n")
+    print(summary)
+
+    lang_map = {
+        '1': ('Hindi', 'hi'),
+        '2': ('Marathi', 'mr'),
+        '3': ('None', None)
+    }
+
+    print("\nChoose target translation language for the user text summary:")
+    print("1: Hindi")
+    print("2: Marathi")
+    print("3: None (No translation)")
+    lang_choice = input("Enter choice number: ").strip()
+    translate_to = lang_map.get(lang_choice, (None, None))[1]
+
+    if translate_to:
+        translated_summary = translate(summary, translate_to)
+        print(f"\nTranslated User Text Summary to {lang_map[lang_choice][0]}:\n")
+        print(translated_summary)
+else:
+    summary = None
+    print("No text input provided.")
+
+#Upload image Summary
+!pip install sacremoses
+uploaded = files.upload()
+for fn in uploaded.keys():
+    print('\nUploaded file:', fn)
+    img = Image.open(fn)
+    display(img)
+    ocr_text = pytesseract.image_to_string(img)
+    print("OCR Extracted Text:\n", ocr_text)
+    if ocr_text.strip():
+        summary_img = summarizer(ocr_text, max_length=60, min_length=15, do_sample=False)[0]['summary_text']
+        print("\nImage Text Summary (EN):", summary_img)
+        # Translation  after image summary
+        print("\nChoose target translation language for the image text summary:")
+        print("1: Hindi")
+        print("2: Marathi")
+        print("3: None (No translation)")
+        lang_choice_img = input("Enter choice number: ").strip()
+        translate_to_img = lang_map.get(lang_choice_img, (None, None))[1]
+        if translate_to_img:
+            translated_img_summary = translate(summary_img, translate_to_img)
+            print(f"\nTranslated Image Text Summary to {lang_map[lang_choice_img][0]}:", translated_img_summary)
+    else:
+        print("No text found in image.")
